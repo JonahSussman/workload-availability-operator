@@ -253,13 +253,14 @@ func main() {
 	}
 
 	mgr, err := ctrl.NewManager(cfg, ctrl.Options{
-		Scheme:                 scheme,
-		Metrics:                metricsServerOptions,
-		WebhookServer:          webhookServer,
-		HealthProbeBindAddress: probeAddr,
-		Cache:                  controller.OperandCacheOptions(operatorNamespace),
-		LeaderElection:         enableLeaderElection,
-		LeaderElectionID:       "72846991.medik8s.io",
+		Scheme:                  scheme,
+		Metrics:                 metricsServerOptions,
+		WebhookServer:           webhookServer,
+		HealthProbeBindAddress:  probeAddr,
+		Cache:                   controller.OperandCacheOptions(operatorNamespace),
+		LeaderElection:          enableLeaderElection,
+		LeaderElectionID:        "72846991.medik8s.io",
+		LeaderElectionNamespace: operatorNamespace,
 		// LeaderElectionReleaseOnCancel defines if the leader should step down voluntarily
 		// when the Manager ends. This requires the binary to immediately end when the
 		// Manager is stopped, otherwise, this setting is unsafe. Setting this significantly
